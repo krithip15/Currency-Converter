@@ -5,6 +5,7 @@ const btn = document.querySelector("button");
 const fromCurr = document.querySelector(".from select");
 const toCurr = document.querySelector(".to select");
 const message = document.querySelector(".msg");
+const swapIcon = document.querySelector(".swap-icon");
 
 for (let select of dropdowns) {
     for (code in countryList) {
@@ -53,5 +54,16 @@ btn.addEventListener("click", (evt) => {
 });
 
 window.addEventListener("load", () => {
+    calcExchangeRate();
+});
+
+swapIcon.addEventListener("click", () => {
+    let temp = fromCurr.value;
+    fromCurr.value = toCurr.value;
+    toCurr.value = temp;
+
+    updateFlag(fromCurr);
+    updateFlag(toCurr);
+
     calcExchangeRate();
 });
